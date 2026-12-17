@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="한국폴리텍대학 창원캠퍼스 산업설비자동화과 설비안전 자료실">
+  <title>산업설비자동화과 설비안전 자료실</title>
+
+  <style>
+    :root{
+      --navy:#9a3412;
+      --blue:#c2410c;
+      --blue2:#c94b10;
+      --soft:#fff7ed;
+      --bg:#f3f6f9;
+      --card:#fff;
+      --line:#d8e2ea;
+      --text:#1e2933;
+      --muted:#66727e;
+      --shadow:0 10px 28px rgba(20,55,88,.10);
+      --shadow-soft:0 4px 14px rgba(20,55,88,.06);
+      --focus:#ffbf47;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    .topbar{background:#9a3412;color:rgba(255,255,255,.88);font-size:.86rem}
+    .topbar-inner{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .topbar-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+    .topbar-nav a{color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:3px 9px;white-space:nowrap}
+    .topbar-nav a:hover{background:rgba(255,255,255,.12);text-decoration:underline}
+    .topbar-nav a:focus-visible{outline:3px solid var(--focus)}
+    .hero{background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.10),transparent 28%),linear-gradient(135deg,var(--navy),var(--blue2));color:#fff;padding:58px 20px 78px;text-align:center}
+    .hero-inner{width:min(980px,100%);margin:0 auto}
+    .eyebrow{margin:0 0 10px;font-size:clamp(.95rem,2.2vw,1.12rem);font-weight:700;opacity:.95}
+    .hero h1{margin:0;font-size:clamp(2.5rem,6vw,4.2rem);letter-spacing:-.05em;line-height:1.15}
+    .hero-desc{max-width:720px;margin:18px auto 0;font-size:clamp(.95rem,2vw,1.06rem);opacity:.92}
+    main{width:min(1180px,calc(100% - 28px));margin:28px auto 48px}
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+    .rooms-area{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-soft)}
+    .section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 16px}
+    .section-title h2{color:var(--navy);margin:0;font-size:1.35rem}
+    .section-title p{color:#5b6472;font-weight:600;margin:0;font-size:.9rem}
+    .room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .room-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-soft);transition:transform .2s ease,box-shadow .2s ease}
+    .room-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .room-link{display:block;position:relative;min-height:96px;padding:18px 20px 18px 20px;background:var(--soft);color:var(--navy);text-decoration:none}
+    .room-link:hover{background:#ffedd5}
+    .room-link:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+    .room-link .room-name{display:block;font-size:1.08rem;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+    .room-link .room-number{display:block;margin-top:7px;color:var(--muted);font-size:.83rem;font-weight:700;white-space:nowrap}
+    .room-open-text{position:absolute;right:20px;bottom:16px;color:var(--navy);font-size:.82rem;font-weight:800;white-space:nowrap}
+    .room-open-arrow{margin-left:4px}
+    .no-result{display:none;margin-top:20px;padding:28px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+    .side-panel{display:flex;flex-direction:column;gap:14px;position:sticky;top:18px}
+    .side-status-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft)}
+    .side-status-card h2{margin:0;padding:16px 18px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue));font-size:1.05rem}
+    .side-stat{padding:16px 18px;border-bottom:1px solid #edf1f4}
+    .summary-label{display:block;color:var(--muted);font-size:.84rem;margin-bottom:3px}
+    .summary-value{display:block;color:var(--navy);font-size:1.35rem;font-weight:800}
+    .status-normal{color:var(--navy);font-size:1.08rem}
+    .search-panel{background:var(--card);border-radius:18px;padding:24px;box-shadow:var(--shadow-soft);border:1px solid rgba(216,226,234,.9);margin-top:26px}
+    .search-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+    .search-head label{font-size:1.18rem;font-weight:800;color:var(--navy)}
+    .search-head span{color:var(--muted);font-size:.87rem}
+    .search-panel input{width:100%;padding:15px 17px;border:2px solid var(--line);border-radius:12px;font-size:1rem;outline:none;background:#fff}
+    .search-panel input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(194,65,12,.12)}
+    footer{text-align:center;color:var(--muted);font-size:.84rem;padding:12px 20px 30px}
+    @media(max-width:900px){
+      .content-layout{grid-template-columns:1fr}
+      .side-panel{position:static}
+      .side-status-card{display:grid;grid-template-columns:repeat(3,1fr)}
+      .side-status-card h2{grid-column:1/-1}
+      .side-stat{border-bottom:0;border-right:1px solid #edf1f4}
+      .side-stat:nth-of-type(3){border-right:0}
+    }
+    @media(max-width:760px){
+      .topbar-inner{justify-content:center;text-align:center;gap:6px}
+      .hero{padding:44px 18px 66px}
+      main{width:min(calc(100% - 18px),1180px);margin:18px auto 40px}
+      .content-layout{display:flex;flex-direction:column}
+      .rooms-area,.side-panel{width:100%}
+      .rooms-area{padding:16px 12px}
+      .section-title{align-items:flex-start;flex-direction:column;gap:6px}
+      .section-title h2{font-size:1.25rem}
+      .section-title p{font-size:.88rem;line-height:1.55}
+      .room-grid{grid-template-columns:1fr;gap:12px}
+      .room-link{min-height:98px;padding:16px 18px 35px}
+      .room-link .room-name{font-size:1.07rem}
+      .room-link .room-number{margin-top:10px;font-size:.82rem;line-height:1}
+      .room-open-text{right:18px;bottom:16px}
+      .side-status-card{display:block}
+      .side-stat{border-right:0;border-bottom:1px solid #edf1f4}
+      .search-panel{margin-top:20px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>한국폴리텍대학 창원캠퍼스</span>
+      <span class="topbar-nav">산업설비자동화과 안전자료 <a href="https://chobo-jungwoosuk.github.io/">MSDS 자료실 바로가기 ↗</a></span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">한국폴리텍대학 창원캠퍼스 산업설비자동화과</p>
+      <h1>설비안전 자료실</h1>
+      <p class="hero-desc">
+        산업설비자동화과 실습실별 설비안전자료를 검색하고 열람할 수 있습니다.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="content-layout">
+      <section class="rooms-area">
+        <div class="section-title">
+          <h2>실습실별 자료</h2>
+          <p>📁 실습실 카드를 누르면 해당 MYBOX 폴더가 바로 열립니다.</p>
+        </div>
+
+        <section id="roomGrid" class="room-grid" aria-label="실습실별 설비안전 자료"></section>
+        <div id="noResult" class="no-result">검색 결과가 없습니다.</div>
+      </section>
+
+      <aside class="side-panel" aria-label="자료 현황">
+        <section class="side-status-card">
+          <h2>자료 현황</h2>
+
+          <div class="side-stat">
+            <span class="summary-label">실습실 구분</span>
+            <strong class="summary-value">10개</strong>
+          </div>
+
+          <div class="side-stat">
+            <span class="summary-label">자료 저장소</span>
+            <strong class="summary-value">NAVER MYBOX</strong>
+          </div>
+
+          <div class="side-stat">
+            <span class="summary-label">운영 상태</span>
+            <strong class="summary-value status-normal">● 구축 중</strong>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="search-panel bottom-search">
+      <div class="search-head">
+        <label for="searchInput">실습실 검색</label>
+        <span>실습실명 또는 호실로 검색</span>
+      </div>
+      <input id="searchInput" type="search" placeholder="예: 가스용접실, 8-2050, CAD" autocomplete="off">
+    </section>
+  </main>
+
+  <footer>
+    설비 사용 전 해당 설비의 안전수칙을 반드시 확인하십시오.<br>
+    © Jung Woosuk
+  </footer>
+
+  <script>
+    const rooms = [
+      { name:"용접실습실", number:"8-1060", url:"https://naver.me/xM5qpnjd" },
+      { name:"특수용접실", number:"8-1080", url:"https://naver.me/FpwvqwmR" },
+      { name:"전기용접실", number:"8-1090", url:"https://naver.me/xEXmEXAr" },
+      { name:"가스용접실", number:"8-2050", url:"https://naver.me/5p0zI0lx" },
+      { name:"조선인력양성실습실", number:"8-2060", url:"https://naver.me/G2YvNYmf" },
+      { name:"X-RAY실", number:"8-2070", url:"https://naver.me/Fx27p2Mt" },
+      { name:"배관실습실", number:"8-2090", url:"https://naver.me/GEdO0dLl" },
+      { name:"설비자동화실", number:"8-3150", url:"https://naver.me/xUZxVZjf" },
+      { name:"설비CAD실", number:"8-4120", url:"https://naver.me/FEgbLgsr" },
+      { name:"공용", number:"", url:"https://naver.me/F7FJBFro" }
+    ];
+
+    const roomGrid = document.getElementById("roomGrid");
+    const searchInput = document.getElementById("searchInput");
+    const noResult = document.getElementById("noResult");
+
+    function normalize(value){
+      return String(value ?? "")
+        .toLocaleLowerCase("ko-KR")
+        .replace(/\s+/g,"");
+    }
+
+    function render(query=""){
+      const keyword = normalize(query);
+      roomGrid.innerHTML = "";
+
+      const filtered = rooms.filter(room => {
+        if(!keyword) return true;
+        return normalize(`${room.name} ${room.number}`).includes(keyword);
+      });
+
+      filtered.forEach(room => {
+        const card = document.createElement("article");
+        card.className = "room-card";
+
+        const link = document.createElement("a");
+        link.className = "room-link";
+        link.href = room.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute(
+          "aria-label",
+          `${room.name}${room.number ? ` ${room.number}` : ""} MYBOX 폴더 열기`
+        );
+
+        const name = document.createElement("span");
+        name.className = "room-name";
+        name.textContent = room.name;
+        link.appendChild(name);
+
+        if(room.number){
+          const number = document.createElement("span");
+          number.className = "room-number";
+          number.textContent = room.number;
+          link.appendChild(number);
+        }
+
+        const openText = document.createElement("span");
+        openText.className = "room-open-text";
+        openText.innerHTML = `자료 보기 <span class="room-open-arrow">▶</span>`;
+
+        link.appendChild(openText);
+        card.appendChild(link);
+        roomGrid.appendChild(card);
+      });
+
+      noResult.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input",event => render(event.target.value));
+    render();
+  </script>
+</body>
+</html>
