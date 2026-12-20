@@ -118,7 +118,7 @@
       <section class="rooms-area">
         <div class="section-title">
           <h2>실습실별 자료</h2>
-          <p>📁 실습실 카드를 누르면 해당 MYBOX 폴더가 바로 열립니다.</p>
+          <p>📁 실습실 카드를 누르면 해당 안전자료를 열람할 수 있습니다.</p>
         </div>
 
         <section id="roomGrid" class="room-grid" aria-label="실습실별 설비안전 자료"></section>
@@ -163,7 +163,7 @@
 
   <script>
     const rooms = [
-      { name:"용접실습실", number:"8-1060", url:"https://naver.me/xM5qpnjd" },
+      { name:"용접실습실", number:"8-1060", url:"./1060/", detail:true },
       { name:"특수용접실", number:"8-1080", url:"https://naver.me/FpwvqwmR" },
       { name:"전기용접실", number:"8-1090", url:"https://naver.me/xEXmEXAr" },
       { name:"가스용접실", number:"8-2050", url:"https://naver.me/5p0zI0lx" },
@@ -201,11 +201,11 @@
         const link = document.createElement("a");
         link.className = "room-link";
         link.href = room.url;
-        link.target = "_blank";
+        if(!room.detail) link.target = "_blank";
         link.rel = "noopener";
         link.setAttribute(
           "aria-label",
-          `${room.name}${room.number ? ` ${room.number}` : ""} MYBOX 폴더 열기`
+          `${room.name}${room.number ? ` ${room.number}` : ""} ${room.detail ? "안전자료 열기" : "MYBOX 폴더 열기"}`
         );
 
         const name = document.createElement("span");
